@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omkar's Portfolio | Introduction to Calculus (01FE26BBT048)</title>
+<meta name="description" content="Omkar KR (USN: 01FE26BBT048) — Introduction to Calculus interactive portfolio covering Functions, Limits and Continuity, Derivatives, Integration, Applications of Integration, and Lab Assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9e9e7;
+  --surface:#f3f3f1;
+  --surface-2:#dededc;
+  --dark:#1d1d1b;
+  --dark-ink:#f3f3f1;
+  --ink:#181816;
+  --muted:#646460;
+  --line:#c8c8c4;
+  --accent:#ff5500;
+  --accent-ink:#ffffff;
+  --display:"Syne","Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Cascadia Code",monospace;
+  --math:"Cambria Math","STIX Two Math",Georgia,serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#121211;
+  --surface:#1a1a18;
+  --surface-2:#232320;
+  --dark:#f3f3f1;
+  --dark-ink:#141413;
+  --ink:#f1f1ef;
+  --muted:#9a9a94;
+  --line:#2e2e2a;
+  --accent:#ff5a1f;
+  --accent-ink:#ffffff;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 15.5px/1.6 var(--body);
+  overflow-x:hidden;
+  transition:background-color .25s ease, color .25s ease;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Preloader */
+#loader{
+  position:fixed;inset:0;z-index:100;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .35s ease, visibility .35s ease;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-sq{
+  width:42px;height:42px;background:var(--dark);color:var(--dark-ink);
+  border-left:4px solid var(--accent);
+  display:grid;place-items:center;font:italic 700 22px var(--math);
+  animation:pulseSq .9s ease-in-out infinite alternate;
+}
+.loader-txt{font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@keyframes pulseSq{from{transform:scale(.94)}to{transform:scale(1.04)}}
+
+/* Subtle architectural canvas */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+
+/* Top Architectural Header */
+header{
+  position:sticky;top:0;z-index:30;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.bar{
+  max-width:1360px;margin:auto;
+  display:flex;align-items:stretch;min-height:58px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;padding:0 20px;
+  text-decoration:none;border-right:1px solid var(--line);
+  white-space:nowrap;
+}
+.brand-mark{
+  background:var(--dark);color:var(--dark-ink);
+  padding:4px 9px;font:700 12px var(--mono);letter-spacing:.08em;
+}
+.brand-sub{font:500 12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+nav{
+  display:flex;align-items:stretch;overflow-x:auto;flex:1;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  display:flex;align-items:center;padding:0 16px;
+  text-decoration:none;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;border-right:1px solid var(--line);
+  transition:background-color .18s, color .18s;
+}
+nav a:hover{color:var(--ink);background:var(--bg)}
+nav a.on{background:var(--dark);color:var(--dark-ink);border-bottom:2px solid var(--accent)}
+.hdr-actions{display:flex;align-items:stretch;flex:none}
+#theme{
+  border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:0 18px;cursor:pointer;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  transition:background-color .18s, color .18s;
+}
+#theme:hover{background:var(--dark);color:var(--dark-ink)}
+.hdr-cta{
+  display:flex;align-items:center;padding:0 20px;
+  background:var(--dark);color:var(--dark-ink);
+  border-left:3px solid var(--accent);
+  text-decoration:none;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;transition:background-color .18s;
+}
+.hdr-cta:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* Main Container */
+main,footer{position:relative;z-index:2}
+main{max-width:1360px;margin:auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--bg)}
+
+/* Typography */
+h1,h2,h3,h4{font-family:var(--display);line-height:.98;margin:0;letter-spacing:-.03em;text-transform:uppercase}
+h1{font-size:clamp(42px,6.5vw,82px);font-weight:800}
+h2{font-size:clamp(22px,3vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+.mono-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.sq{display:inline-block;width:8px;height:8px;background:var(--accent);flex:none}
+
+/* Buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;border:1px solid var(--dark);
+  background:var(--dark);color:var(--dark-ink);
+  border-left:3px solid var(--accent);
+  font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;transition:all .18s ease;
+}
+.cta:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cta.alt{
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:1px solid var(--line);
+}
+.cta.alt:hover{border-color:var(--dark);background:var(--dark);color:var(--dark-ink)}
+
+/* Architectural Hero Band */
+.hero-grid{
+  display:grid;grid-template-columns:240px 1fr 330px;
+  border-bottom:1px solid var(--line);
+}
+.rail-left{
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--surface);
+}
+.rail-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;border-bottom:1px solid var(--line);
+  text-decoration:none;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);transition:all .18s;
+}
+.rail-item:hover{background:var(--bg);color:var(--ink)}
+.rail-item.active{background:var(--dark);color:var(--dark-ink)}
+.rail-foot{padding:20px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.rail-foot a{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--ink)}
+.rail-foot a:hover{color:var(--accent)}
+
+.hero-center{
+  padding:36px 36px 30px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--bg);
+}
+.hero-meta-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);background:var(--surface);margin-top:22px;
+}
+.meta-cell{padding:12px 14px;border-right:1px solid var(--line)}
+.meta-cell:last-child{border-right:0}
+.meta-cell .k{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.meta-cell .v{font:600 14px var(--body);margin-top:3px}
+
+/* Isometric Architecture Diagram */
+.iso-wrap{
+  margin-top:24px;border:1px solid var(--line);background:var(--surface);padding:16px;
+}
+.iso-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.iso-svg{width:100%;height:auto;display:block}
+.iso-node{cursor:pointer;transition:transform .2s ease}
+.iso-node:hover polygon,.iso-node:hover rect{stroke:var(--accent);stroke-width:1.8}
+
+.rail-right{
+  border-left:1px solid var(--line);
+  display:flex;flex-direction:column;background:var(--surface);
+}
+.rail-stat{
+  padding:22px;border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;min-height:140px;
+}
+.big-counter{font:700 34px var(--mono);letter-spacing:-.03em}
+.big-counter span{color:var(--muted);font-size:20px}
+.rail-line{display:flex;align-items:center;gap:10px;font:500 10.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.rail-line i{flex:1;height:1px;background:var(--line);display:block}
+.rail-plot{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.rail-plot svg{width:100%;height:auto;border:1px solid var(--line);background:var(--bg);margin:10px 0}
+.rail-plot input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+
+/* Progress Strip */
+.prog-strip{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;
+  padding:16px 24px;border-bottom:1px solid var(--line);background:var(--surface);
+}
+.prog-track{height:6px;background:var(--surface-2);margin-top:8px;position:relative}
+.prog-fill{height:100%;background:var(--accent);transition:width .4s ease}
+.prog-dots{display:flex;gap:6px;flex-wrap:wrap}
+.p-dot{
+  padding:6px 11px;border:1px solid var(--line);background:var(--bg);color:var(--muted);
+  font:500 11px var(--mono);text-transform:uppercase;cursor:pointer;transition:all .18s;
+}
+.p-dot.done{background:var(--dark);color:var(--dark-ink);border-color:var(--dark);border-left:3px solid var(--accent)}
+
+/* 3-Column Editorial Band (Ingest/Attribute/Connect style) */
+.tri-band{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--line);
+}
+.tri-cell{
+  padding:28px 26px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;min-height:240px;
+  text-decoration:none;transition:background-color .2s;
+}
+.tri-cell:nth-child(3n){border-right:0}
+.tri-cell.tone-dark{background:var(--dark);color:var(--dark-ink)}
+.tri-cell.tone-dark .muted{color:color-mix(in srgb,var(--dark-ink) 70%,transparent)}
+.tri-cell.tone-mid{background:var(--surface-2)}
+.tri-cell.tone-light{background:var(--surface)}
+.tri-cell:hover{outline:1px solid var(--accent);outline-offset:-1px}
+.tri-art{height:72px;display:flex;align-items:center;margin-bottom:22px}
+.tri-title{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.tri-idx{font:500 11.5px var(--mono);color:var(--muted)}
+.tri-cell.tone-dark .tri-idx{color:var(--accent)}
+
+/* Chapter Cards Grid */
+.sec-bar{
+  padding:24px 28px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  background:var(--surface);
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.card{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--surface);text-decoration:none;
+  transition:background-color .18s ease;position:relative;
+}
+.card:nth-child(3n){border-right:0}
+.card:hover{background:var(--bg)}
+.card:hover .card-go{color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.card .n{font:700 32px var(--mono);letter-spacing:-.04em}
+.card-badge{font:500 11px var(--mono);text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);color:var(--muted)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px;margin:0;flex:1}
+.card-go{margin-top:20px;font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.card.lab{background:var(--dark);color:var(--dark-ink)}
+.card.lab p{color:color-mix(in srgb,var(--dark-ink) 72%,transparent)}
+.card.lab .card-badge{border-color:color-mix(in srgb,var(--dark-ink) 30%,transparent);color:var(--accent)}
+.card.lab:hover{background:var(--dark);outline:2px solid var(--accent);outline-offset:-2px}
+
+/* Chapter Page */
+.pg-head{
+  display:grid;grid-template-columns:180px 1fr;
+  border-bottom:1px solid var(--line);background:var(--surface);
+}
+.pg-num{
+  border-right:1px solid var(--line);display:grid;place-items:center;padding:26px;
+  background:var(--dark);color:var(--dark-ink);
+  font:700 clamp(54px,8vw,86px) var(--mono);
+  border-bottom:4px solid var(--accent);
+}
+.pg-title-box{padding:30px 32px}
+.pg-title-box h1{font-size:clamp(30px,5vw,56px);margin-top:10px}
+.pg-title-box p{max-width:62ch;color:var(--muted);margin-top:12px;margin-bottom:0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.panel{padding:28px 30px;background:var(--surface);border-bottom:1px solid var(--line)}
+.two .panel{border-bottom:0;border-right:1px solid var(--line)}
+.two .panel:last-child{border-right:0}
+
+.learn{list-style:none;padding:0;margin:16px 0 0}
+.learn li{padding:12px 0 12px 24px;position:relative;border-bottom:1px solid var(--line)}
+.learn li:last-child{border:0}
+.learn li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;background:var(--accent)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{
+  background:var(--bg);border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  padding:10px 14px;font:italic 17px var(--math);
+}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{
+  content:"0" counter(s);position:absolute;left:0;top:9px;
+  font:600 12px var(--mono);color:var(--accent);
+}
+.ans{
+  background:var(--dark);color:var(--dark-ink);border-left:4px solid var(--accent);
+  padding:14px 18px;font:600 18px var(--math);margin-top:12px;
+}
+
+/* Interactive Calculators & Plots */
+.plot svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--bg);margin-top:12px}
+.plot .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.plot input[type=range]{flex:1;min-width:140px;accent-color:var(--accent);cursor:pointer}
+.read{font-family:var(--math);font-size:17.5px}
+.note{font-size:13px;color:var(--muted)}
+.seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.seg-btn{
+  padding:6px 12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);
+  font:500 11.5px var(--mono);text-transform:uppercase;cursor:pointer;
+}
+.seg-btn.active{background:var(--dark);color:var(--dark-ink);border-color:var(--dark);border-left:3px solid var(--accent)}
+
+.tool label{display:block;font:500 11.5px var(--mono);text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.tool .f{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+input[type=number],input[type=text],textarea,select{
+  font:inherit;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);padding:10px 12px;width:100%;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+.tool input[type=number]{width:120px}
+.out{
+  margin-top:16px;padding:14px 16px;background:var(--bg);
+  border:1px solid var(--line);border-left:3px solid var(--accent);
+  font:19px var(--math);
+}
+
+/* Pager */
+.pager{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:24px 30px;background:var(--surface);border-top:1px solid var(--line);
+}
+
+/* Lab Assessment */
+.form{display:grid;gap:14px}
+.form .r{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.entries{display:grid;gap:14px;margin-top:14px}
+.entry{padding:20px;border:1px solid var(--line);background:var(--bg)}
+.entry img{max-width:100%;margin-top:12px;display:block;border:1px solid var(--line)}
+.entry .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font:500 12px var(--mono);margin-bottom:8px}
+.tag{background:var(--dark);color:var(--dark-ink);border-left:3px solid var(--accent);padding:3px 10px;font:600 11px var(--mono);text-transform:uppercase}
+.del{margin-left:auto;background:none;border:1px solid var(--line);padding:4px 10px;color:var(--muted);cursor:pointer;font:500 11px var(--mono);text-transform:uppercase}
+.del:hover{color:var(--accent);border-color:var(--accent)}
+.empty{border:1px dashed var(--line);padding:30px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--line);background:var(--surface);
+  padding:22px 24px;
+}
+.foot-in{
+  max-width:1360px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+}
+
+/* Animations */
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main.go{animation:pageIn .32s ease}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .4s ease, transform .4s ease}
+.reveal.vis{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .rail-left,.rail-right{border:0;border-bottom:1px solid var(--line)}
+  .tri-band,.grid{grid-template-columns:1fr}
+  .tri-cell,.card{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .two,.pg-head,.hero-meta-bar,.form .r,.prog-strip{grid-template-columns:1fr}
+  .two .panel,.pg-num,.meta-cell{border-right:0;border-bottom:1px solid var(--line)}
+  .hdr-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  #loader{display:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-sq">∫</div>
+  <div class="loader-txt">OMKAR KR · 01FE26BBT048</div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">OMKAR</span>
+      <span class="brand-sub">01FE26BBT048</span>
+    </a>
+    <nav id="nav" aria-label="Primary navigation"></nav>
+    <div class="hdr-actions">
+      <button id="theme" aria-label="Switch light or dark theme">Dark</button>
+      <a class="hdr-cta" href="#chapter-1">Start Learning →</a>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="foot-in">
+    <div>Omkar KR · USN 01FE26BBT048 · Introduction to Calculus</div>
+    <div>Omkar's Portfolio · Interactive Calculus Archive</div>
+  </div>
+</footer>
+
+<script>
+var CH = [
+  {
+    t: "Functions",
+    s: "A function turns each input into exactly one output. This chapter is the base for everything after it.",
+    learn: [
+      "<b>Construct a function.</b> Turn a situation into a rule like f(x) = 2x + 5. <i>Why it matters:</i> it lets me put real problems into maths.",
+      "<b>Domain and range.</b> The domain is every input allowed, the range is every output I get. <i>Why it matters:</i> it stops me using values that break the rule, like a negative under a square root.",
+      "<b>Making a new function from two.</b> I can add, subtract, multiply, divide or put one inside the other, f(g(x)). <i>Why it matters:</i> big processes are chains of small ones.",
+      "<b>Reading a table.</b> If every input has only one output, the table shows a function. <i>Why it matters:</i> real data often comes as a table.",
+      "<b>Sketching graphs.</b> I plot key points and join them to see the shape. <i>Why it matters:</i> a picture shows the pattern faster than numbers.",
+      "<b>Basic function ideas in use.</b> Linear, quadratic and other basic types model simple real cases. <i>Why it matters:</i> it prepares me for limits and derivatives."
+    ],
+    f: [
+      "Domain: all x where f(x) is defined",
+      "(f + g)(x) = f(x) + g(x)",
+      "(f ∘ g)(x) = f(g(x))"
+    ],
+    ex: {
+      q: "Find the domain and range of f(x) = √(x − 3)",
+      steps: [
+        "The number under a square root cannot be negative, so x − 3 ≥ 0.",
+        "That gives x ≥ 3, which is the domain.",
+        "A square root is never negative, so the outputs start at 0 and go up."
+      ],
+      a: "Domain: x ≥ 3. Range: f(x) ≥ 0"
+    },
+    viz: "fn"
+  },
+  {
+    t: "Limits and Continuity",
+    s: "How a function behaves as it gets close to a point, and when a graph has no breaks.",
+    learn: [
+      "<b>Limit from a graph.</b> A limit is the value f(x) is heading towards as x gets close to a point. <i>Why it matters:</i> it is the idea that calculus is built on.",
+      "<b>Vertical and horizontal asymptotes.</b> These are lines the graph gets closer and closer to. <i>Why it matters:</i> they show where a function blows up or settles down.",
+      "<b>Limit laws.</b> Limits of sums, products and quotients can be worked out piece by piece. <i>Why it matters:</i> hard limits become easy steps.",
+      "<b>Continuity at a point and on an interval.</b> A function is continuous if I can draw it without lifting my pen. <i>Why it matters:</i> many theorems only work for continuous functions.",
+      "<b>Three kinds of discontinuity.</b> Removable (a hole), jump (the graph jumps), and infinite (it goes off to infinity). <i>Why it matters:</i> I can tell why and where a graph breaks.",
+      "<b>Average and instantaneous rate of change.</b> Average is the slope between two points, instantaneous is the slope at one point. <i>Why it matters:</i> this leads straight into the derivative."
+    ],
+    f: [
+      "lim<sub>x→a</sub> f(x) = L",
+      "f(a) = lim<sub>x→a</sub> f(x)",
+      "average rate = (f(b) − f(a)) / (b − a)"
+    ],
+    ex: {
+      q: "Find lim<sub>x→2</sub> (x² − 4) / (x − 2)",
+      steps: [
+        "Substituting x = 2 gives 0/0, so the limit needs more work.",
+        "Factor the top: x² − 4 = (x − 2)(x + 2).",
+        "Cancel (x − 2) from top and bottom.",
+        "Substitute x = 2 into (x + 2)."
+      ],
+      a: "Limit = 4"
+    },
+    viz: "lim"
+  },
+  {
+    t: "Derivatives",
+    s: "The derivative measures how fast something changes, and it helps me find highest and lowest values.",
+    learn: [
+      "<b>Change as a derivative.</b> The derivative is the rate at which a quantity changes, like speed. <i>Why it matters:</i> it describes motion, growth and cost.",
+      "<b>Finding derivatives.</b> The power, product, quotient and chain rules give the derivative quickly. <i>Why it matters:</i> no need to use limits every time.",
+      "<b>First derivative test.</b> If f′ is positive the function increases, if negative it decreases. <i>Why it matters:</i> it shows where a graph rises, falls and turns.",
+      "<b>Extrema on a closed interval.</b> I check the turning points and the two end points, then compare. <i>Why it matters:</i> it finds the real maximum and minimum for a problem.",
+      "<b>Concavity and inflection points.</b> The second derivative shows if the curve bends up or down, and where it switches. <i>Why it matters:</i> it gives the exact shape of the graph.",
+      "<b>Bisection and Newton–Raphson.</b> Two step-by-step methods to find where f(x) = 0. <i>Why it matters:</i> they solve equations that have no easy formula."
+    ],
+    f: [
+      "d/dx (xⁿ) = n·xⁿ⁻¹",
+      "f′(x) = 0 at turning points",
+      "f″(x) &gt; 0: concave up, f″(x) &lt; 0: concave down",
+      "x<sub>new</sub> = x − f(x) / f′(x)"
+    ],
+    tool: "d",
+    ex: {
+      q: "Find the maximum and minimum of f(x) = x³ − 3x on [−2, 2]",
+      steps: [
+        "Differentiate: f′(x) = 3x² − 3. Set it to 0, so x = −1 or x = 1.",
+        "Evaluate f at the turning points and the end points: f(−2) = −2, f(−1) = 2, f(1) = −2, f(2) = 2.",
+        "Compare the four values."
+      ],
+      a: "Maximum 2 (at x = −1 and x = 2), minimum −2 (at x = −2 and x = 1)"
+    },
+    viz: "der"
+  },
+  {
+    t: "Integration",
+    s: "Adding up tiny pieces to find areas and totals, and the rules that make it quick.",
+    learn: [
+      "<b>Rectangles for area.</b> I add the areas of thin rectangles under a curve to estimate its area. <i>Why it matters:</i> it is the idea behind the integral.",
+      "<b>Basic integration formulas.</b> Integration reverses differentiation, so I get the formula and add +C. <i>Why it matters:</i> it gives exact answers, not just estimates.",
+      "<b>Properties and techniques.</b> I can split sums, pull out constants and use substitution. <i>Why it matters:</i> tricky integrals become simple ones.",
+      "<b>Fundamental Theorem of Calculus.</b> It links derivatives and integrals: a definite integral is F(b) − F(a). <i>Why it matters:</i> it is the main shortcut of the whole subject.",
+      "<b>Trapezoidal and Simpson’s rules.</b> Numerical ways to estimate an integral when I cannot find the antiderivative. <i>Why it matters:</i> computers and engineers use them every day."
+    ],
+    f: [
+      "∫ xⁿ dx = xⁿ⁺¹ / (n+1) + C",
+      "∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)",
+      "Trapezoid: (h/2)[y₀ + 2(y₁ + … + yₙ₋₁) + yₙ]",
+      "Simpson: (h/3)[y₀ + 4y₁ + 2y₂ + … + yₙ]"
+    ],
+    tool: "i",
+    ex: {
+      q: "Evaluate ∫ (6x² + 4x − 3) dx",
+      steps: [
+        "Integrate each term separately.",
+        "6x² becomes 2x³.",
+        "4x becomes 2x².",
+        "−3 becomes −3x, then add C."
+      ],
+      a: "2x³ + 2x² − 3x + C"
+    },
+    viz: "int"
+  },
+  {
+    t: "Applications of Integration",
+    s: "Using integrals to measure areas, lengths, volumes, averages and balance points.",
+    learn: [
+      "<b>Area under and between curves.</b> I integrate the top curve minus the bottom curve. <i>Why it matters:</i> it measures shapes with curved edges.",
+      "<b>Length of a curve.</b> I add up tiny straight pieces along the curve. <i>Why it matters:</i> it gives the length of roads, cables and paths.",
+      "<b>Volume by revolution.</b> Spinning a curve around an axis makes a solid, and I add up thin discs. <i>Why it matters:</i> it works for bottles, tanks and machine parts.",
+      "<b>Surface area of revolution.</b> The same spinning idea gives the outside area of the solid. <i>Why it matters:</i> it tells how much paint or material is needed.",
+      "<b>Average value of a function.</b> The integral divided by the width of the interval. <i>Why it matters:</i> it gives a fair single value, like average temperature.",
+      "<b>Centre of mass.</b> The balance point of an object, found by weighting each part. <i>Why it matters:</i> it matters for design, stability and engineering."
+    ],
+    f: [
+      "Area = ∫<sub>a</sub><sup>b</sup> [f(x) − g(x)] dx",
+      "L = ∫ √(1 + (f′(x))²) dx",
+      "V = π ∫ [f(x)]² dx",
+      "average = 1/(b − a) · ∫ f(x) dx"
+    ],
+    ex: {
+      q: "Find the area between y = x and y = x² from x = 0 to x = 1",
+      steps: [
+        "The curves meet when x = x², so at x = 0 and x = 1.",
+        "Between them the line is on top, so integrate (x − x²).",
+        "Antiderivative: x²/2 − x³/3.",
+        "Compute at 1 and 0: 1/2 − 1/3 − 0."
+      ],
+      a: "Area = 1/6 square unit"
+    },
+    viz: "app"
+  }
+];
+
+var $ = function(s){ return document.querySelector(s); };
+var app = $("#app");
+
+function esc(s){
+  var d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+function store(k, v){
+  try{
+    if(v === undefined) return localStorage.getItem(k);
+    localStorage.setItem(k, v);
+    return true;
+  }catch(e){
+    return v === undefined ? null : false;
+  }
+}
+function term(c, p){
+  if(c === 0) return "0";
+  if(p === 0) return String(c);
+  var co = c === 1 ? "" : c === -1 ? "−" : String(c).replace("-", "−");
+  return co + (p === 1 ? "x" : "x<sup>" + p + "</sup>");
+}
+function num(v){ return +v.toFixed(3); }
+
+function getDone(){
+  try{ return JSON.parse(store("omkar_done") || "[]"); }catch(e){ return []; }
+}
+function markDone(chNum, toggle){
+  var d = getDone();
+  var idx = d.indexOf(chNum);
+  if(toggle){
+    if(idx > -1) d.splice(idx, 1);
+    else d.push(chNum);
+  } else if(idx === -1){
+    d.push(chNum);
+  }
+  store("omkar_done", JSON.stringify(d));
+  return d;
+}
+
+function nav(){
+  var h = '<a href="#home" data-r="home">Overview</a>';
+  CH.forEach(function(c, i){
+    h += '<a href="#chapter-' + (i + 1) + '" data-r="chapter-' + (i + 1) + '">[0' + (i + 1) + '] ' + c.t.split(" ")[0] + '</a>';
+  });
+  h += '<a href="#lab" data-r="lab">Lab Assessment</a>';
+  $("#nav").innerHTML = h;
+}
+
+function isoBox(x, y, label, href, active){
+  var fillTop = active ? "var(--dark)" : "var(--surface)";
+  var txtCol = active ? "var(--dark-ink)" : "var(--ink)";
+  return '<g class="iso-node" data-href="' + href + '">' +
+    '<polygon points="' + x + ',' + (y - 26) + ' ' + (x + 54) + ',' + y + ' ' + x + ',' + (y + 26) + ' ' + (x - 54) + ',' + y + '" fill="' + fillTop + '" stroke="var(--line)" stroke-width="1.2"/>' +
+    '<polygon points="' + (x - 54) + ',' + y + ' ' + x + ',' + (y + 26) + ' ' + x + ',' + (y + 52) + ' ' + (x - 54) + ',' + (y + 26) + '" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/>' +
+    '<polygon points="' + (x + 54) + ',' + y + ' ' + x + ',' + (y + 26) + ' ' + x + ',' + (y + 52) + ' ' + (x + 54) + ',' + (y + 26) + '" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>' +
+    '<line x1="' + (x - 54) + '" y1="' + (y + 13) + '" x2="' + x + '" y2="' + (y + 39) + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+    '<line x1="' + x + '" y1="' + (y + 39) + '" x2="' + (x + 54) + '" y2="' + (y + 13) + '" stroke="var(--accent)" stroke-width="2.5"/>' +
+    '<text x="' + x + '" y="' + (y + 3) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="' + txtCol + '">' + label + '</text>' +
+  '</g>';
+}
+
+function home(){
+  var done = getDone();
+  var pct = Math.round((done.length / CH.length) * 100);
+  var cards = CH.map(function(c, i){
+    var isDone = done.indexOf(i + 1) > -1;
+    return '<a class="card reveal" href="#chapter-' + (i + 1) + '">' +
+      '<div>' +
+        '<div class="card-top"><div class="n">0' + (i + 1) + '</div><span class="card-badge">' + (isDone ? "REVIEWED" : "CHAPTER 0" + (i + 1)) + '</span></div>' +
+        '<h3>' + c.t + '</h3>' +
+        '<p>' + c.s + '</p>' +
+      '</div>' +
+      '<div class="card-go">OPEN MODULE →</div>' +
+    '</a>';
+  }).join("");
+
+  app.innerHTML =
+    '<section class="hero-grid">' +
+      '<aside class="rail-left">' +
+        '<div>' +
+          CH.map(function(c, i){
+            return '<a class="rail-item' + (i === 0 ? " active" : "") + '" href="#chapter-' + (i + 1) + '">' +
+              '<span>[0' + (i + 1) + ' // ' + c.t.split(" ")[0].toUpperCase() + ']</span><span>→</span>' +
+            '</a>';
+          }).join("") +
+        '</div>' +
+        '<div class="rail-foot">' +
+          '<div class="mono-tag"><span class="sq"></span> LAB ARCHIVE</div>' +
+          '<p style="margin-top:8px">Publish experiments, builds, results, and screenshots in local storage.</p>' +
+          '<a href="#lab">OPEN LAB WORKSPACE →</a>' +
+        '</div>' +
+      '</aside>' +
+
+      '<div class="hero-center">' +
+        '<div>' +
+          '<div class="mono-tag"><span class="sq"></span> INTRODUCTION TO CALCULUS · STUDENT PORTFOLIO</div>' +
+          '<h1 style="margin-top:12px">OMKAR</h1>' +
+          '<div class="hero-meta-bar">' +
+            '<div class="meta-cell"><div class="k">Student Name</div><div class="v">Omkar KR</div></div>' +
+            '<div class="meta-cell"><div class="k">USN</div><div class="v">01FE26BBT048</div></div>' +
+            '<div class="meta-cell"><div class="k">Subject</div><div class="v">Introduction to Calculus</div></div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<a class="cta" href="#chapter-1">Start Learning →</a>' +
+            '<a class="cta alt" href="#chapters-grid">Explore Chapters</a>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="iso-wrap">' +
+          '<div class="iso-head">' +
+            '<span class="mono-tag"><span class="sq"></span> CALCULUS SYSTEM ARCHITECTURE</span>' +
+            '<span class="mono-tag">CLICK MODULE TO OPEN</span>' +
+          '</div>' +
+          '<svg class="iso-svg" viewBox="0 0 520 260" role="img" aria-label="Isometric calculus architecture diagram">' +
+            '<g stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" fill="none">' +
+              '<path d="M145,80 L260,132 L375,80 M145,172 L260,132 L375,172 M145,80 L145,172 M375,80 L375,172"/>' +
+            '</g>' +
+            isoBox(145, 72, "01 FUNCTIONS", "#chapter-1", false) +
+            isoBox(375, 72, "02 LIMITS", "#chapter-2", false) +
+            isoBox(260, 128, "03 DERIVATIVES", "#chapter-3", true) +
+            isoBox(145, 184, "04 INTEGRALS", "#chapter-4", false) +
+            isoBox(375, 184, "05 APPS", "#chapter-5", false) +
+          '</svg>' +
+        '</div>' +
+      '</div>' +
+
+      '<aside class="rail-right">' +
+        '<div class="rail-stat">' +
+          '<div class="big-counter">0' + done.length + ' <span>/ 05</span></div>' +
+          '<div class="rail-line"><span>5 CHAPTERS</span><i></i><span>1 PORTFOLIO</span></div>' +
+        '</div>' +
+        '<div class="rail-plot">' +
+          '<div>' +
+            '<div class="mono-tag"><span class="sq"></span> TANGENT EXPLORER · f(x) = x²</div>' +
+            '<svg viewBox="0 0 320 200" role="img" aria-label="Parabola with movable tangent line">' +
+              '<defs><clipPath id="cp"><rect x="0" y="0" width="320" height="200"/></clipPath></defs>' +
+              '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="170" x2="320" y2="170"/><line x1="160" y1="0" x2="160" y2="200"/></g>' +
+              '<g clip-path="url(#cp)"><path id="curve" fill="none" stroke="var(--ink)" stroke-width="2.6"/><line id="tan" stroke="var(--accent)" stroke-width="2.6"/></g>' +
+              '<circle id="pt" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div>' +
+            '<input id="sl" type="range" min="-2.6" max="2.6" step="0.1" value="1" aria-label="Move point along curve">' +
+            '<div class="read" id="ro" style="margin-top:6px"></div>' +
+            '<p class="note" style="margin:6px 0 0">Drag slider: tangent slope = derivative f′(x).</p>' +
+          '</div>' +
+        '</div>' +
+      '</aside>' +
+    '</section>' +
+
+    '<section class="prog-strip reveal">' +
+      '<div>' +
+        '<div class="mono-tag"><span class="sq"></span> PORTFOLIO PROGRESS — <span id="prog-lbl">' + done.length + ' OF 5 CHAPTERS REVIEWED (' + pct + '%)</span></div>' +
+        '<div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:' + pct + '%"></div></div>' +
+      '</div>' +
+      '<div class="prog-dots" id="prog-dots">' +
+        CH.map(function(c, i){
+          var n = i + 1;
+          var on = done.indexOf(n) > -1 ? " done" : "";
+          return '<button type="button" class="p-dot' + on + '" data-ch="' + n + '">0' + n + '</button>';
+        }).join("") +
+      '</div>' +
+    '</section>' +
+
+    '<section class="tri-band reveal">' +
+      '<a class="tri-cell tone-dark" href="#chapter-1">' +
+        '<div class="tri-art"><svg width="120" height="56" viewBox="0 0 120 56"><rect x="4" y="14" width="22" height="14" fill="#666"/><rect x="32" y="14" width="26" height="14" fill="#f3f3f1"/><rect x="64" y="14" width="4" height="14" fill="#ff5500"/><rect x="74" y="14" width="28" height="14" fill="none" stroke="#888"/></svg></div>' +
+        '<div><div class="tri-title"><h3>FOUNDATIONS</h3><span class="tri-idx">// 01</span></div><p class="muted">Functions, domain, range, and limits form the formal base of calculus.</p></div>' +
+      '</a>' +
+      '<a class="tri-cell tone-mid" href="#chapter-3">' +
+        '<div class="tri-art"><svg width="120" height="56" viewBox="0 0 120 56"><rect x="8" y="12" width="30" height="8" fill="#fff" stroke="#181816"/><rect x="8" y="12" width="8" height="8" fill="#ff5500"/><rect x="52" y="28" width="34" height="8" fill="#fff" stroke="#181816"/><rect x="76" y="28" width="10" height="8" fill="#181816"/></svg></div>' +
+        '<div><div class="tri-title"><h3>DIFFERENTIATE</h3><span class="tri-idx">// 02</span></div><p class="muted">Instantaneous rate of change, extrema, concavity, and root-finding.</p></div>' +
+      '</a>' +
+      '<a class="tri-cell tone-light" href="#chapter-4">' +
+        '<div class="tri-art"><svg width="64" height="56" viewBox="0 0 64 56"><polygon points="32,8 52,18 32,28 12,18" fill="#ff6a1a"/><polygon points="12,18 32,28 32,48 12,38" fill="#ff5500"/><polygon points="52,18 32,28 32,48 52,38" fill="#d94400"/></svg></div>' +
+        '<div><div class="tri-title"><h3>INTEGRATE</h3><span class="tri-idx">// 03</span></div><p class="muted">Accumulation, Riemann sums, areas between curves, and volumes.</p></div>' +
+      '</a>' +
+    '</section>' +
+
+    '<section id="chapters-grid">' +
+      '<div class="sec-bar">' +
+        '<div><div class="mono-tag"><span class="sq"></span> CURRICULUM MODULES</div><h2 style="margin-top:6px">Five Chapters &amp; Lab</h2></div>' +
+        '<span class="mono-tag">COMPLETE WORKED EXAMPLES &amp; INTERACTIVE TOOLS</span>' +
+      '</div>' +
+      '<div class="grid">' + cards +
+        '<a class="card lab reveal" href="#lab">' +
+          '<div>' +
+            '<div class="card-top"><div class="n">★</div><span class="card-badge">LOCAL STORAGE</span></div>' +
+            '<h3>Lab Assessment</h3>' +
+            '<p>Every experiment, build, result, and reflection I posted, with image upload and local browser storage.</p>' +
+          '</div>' +
+          '<div class="card-go">OPEN LAB WORKSPACE →</div>' +
+        '</a>' +
+      '</div>' +
+    '</section>';
+
+  var X = function(x){ return 160 + x * 44; };
+  var Y = function(y){ return 170 - y * 17; };
+  var d = "M";
+  for(var x = -3.6; x <= 3.61; x += 0.15){
+    d += X(x).toFixed(1) + "," + Y(x * x).toFixed(1) + " L";
+  }
+  $("#curve").setAttribute("d", d.slice(0, -2));
+
+  function upd(){
+    var a = +$("#sl").value, m = 2 * a;
+    $("#pt").setAttribute("cx", X(a));
+    $("#pt").setAttribute("cy", Y(a * a));
+    var t = $("#tan");
+    t.setAttribute("x1", X(-3.6)); t.setAttribute("x2", X(3.6));
+    t.setAttribute("y1", Y(m * (-3.6 - a) + a * a));
+    t.setAttribute("y2", Y(m * (3.6 - a) + a * a));
+    $("#ro").innerHTML = "f(x) = x², slope at x = " + num(a) + " is <b>" + num(m) + "</b>";
+  }
+  $("#sl").addEventListener("input", upd);
+  upd();
+
+  document.querySelectorAll(".iso-node").forEach(function(g){
+    g.addEventListener("click", function(){
+      location.hash = g.getAttribute("data-href");
+    });
+  });
+
+  $("#prog-dots").addEventListener("click", function(e){
+    var b = e.target.closest(".p-dot");
+    if(!b) return;
+    var n = +b.getAttribute("data-ch");
+    var updated = markDone(n, true);
+    b.classList.toggle("done", updated.indexOf(n) > -1);
+    var p = Math.round((updated.length / CH.length) * 100);
+    $("#prog-fill").style.width = p + "%";
+    $("#prog-lbl").textContent = updated.length + " OF 5 CHAPTERS REVIEWED (" + p + "%)";
+  });
+}
+
+function tool(k){
+  var d = k === "d";
+  return '<div class="panel tool reveal">' +
+    '<div class="mono-tag"><span class="sq"></span> INTERACTIVE CALCULATOR</div>' +
+    '<h3 style="margin-top:8px">' + (d ? "Derivative Calculator" : "Integration Calculator") + ' (a·xⁿ)</h3>' +
+    '<p class="muted" style="margin-top:6px">' + (d ? "Type a coefficient and a power to see the power rule at work." : "Type a coefficient and a power (not −1) to see the integral.") + '</p>' +
+    '<div class="f">' +
+      '<div><label for="ta">Coefficient a</label><input id="ta" type="number" value="3" step="any"></div>' +
+      '<div><label for="tn">Power n</label><input id="tn" type="number" value="4" step="any"></div>' +
+    '</div>' +
+    '<div class="out" id="to"></div>' +
+  '</div>';
+}
+
+function wire(k){
+  function run(){
+    var a = parseFloat($("#ta").value), n = parseFloat($("#tn").value), o = $("#to");
+    if(isNaN(a) || isNaN(n)){
+      o.textContent = "Enter two numbers to see the result.";
+      return;
+    }
+    var f = "f(x) = " + term(a, n) + "<br>";
+    if(k === "d"){
+      o.innerHTML = f + "f′(x) = " + term(num(a * n), n - 1);
+    } else if(n === -1){
+      o.textContent = "n = −1 needs the natural log, so pick another power.";
+    } else {
+      o.innerHTML = f + "∫ f(x) dx = " + term(num(a / (n + 1)), n + 1) + " + C";
+    }
+  }
+  $("#ta").addEventListener("input", run);
+  $("#tn").addEventListener("input", run);
+  run();
+}
+
+function vizMarkup(type){
+  if(type === "fn"){
+    return '<div class="panel plot reveal">' +
+      '<div class="mono-tag"><span class="sq"></span> INTERACTIVE GRAPH</div>' +
+      '<h3 style="margin-top:8px">Function Grapher — <span id="fn-eq" style="font-family:var(--math);text-transform:none">f(x) = 2x + 1</span></h3>' +
+      '<div class="seg-btns" id="fn-modes">' +
+        '<button type="button" class="seg-btn active" data-m="lin">Linear: ax + b</button>' +
+        '<button type="button" class="seg-btn" data-m="quad">Quadratic: ax² + b</button>' +
+        '<button type="button" class="seg-btn" data-m="sqrt">Root: √(x − b)</button>' +
+      '</div>' +
+      '<svg id="fn-svg" viewBox="0 0 420 230" role="img" aria-label="Interactive function plot"></svg>' +
+      '<div class="row">' +
+        '<label class="mono-tag">a = <span id="fn-av">2</span></label><input id="fn-a" type="range" min="-3" max="3" step="0.5" value="2">' +
+        '<label class="mono-tag">b = <span id="fn-bv">1</span></label><input id="fn-b" type="range" min="-3" max="3" step="0.5" value="1">' +
+      '</div>' +
+      '<p class="note" id="fn-info" style="margin:8px 0 0"></p>' +
+    '</div>';
+  }
+  if(type === "lim"){
+    return '<div class="panel plot reveal">' +
+      '<div class="mono-tag"><span class="sq"></span> INTERACTIVE VISUALIZATION</div>' +
+      '<h3 style="margin-top:8px">Limits Explorer — lim<sub>x→2</sub> (x²−4)/(x−2) = 4</h3>' +
+      '<svg id="lim-svg" viewBox="0 0 420 230" role="img" aria-label="Limit approaching x=2"></svg>' +
+      '<div class="row">' +
+        '<input id="lim-x" type="range" min="0" max="4" step="0.05" value="1.2" aria-label="Approach x equals 2">' +
+        '<span class="read" id="lim-out"></span>' +
+      '</div>' +
+      '<p class="note" style="margin:8px 0 0">Slide x close to 2 from either side: there is a removable hole at x = 2, while f(x) approaches 4.</p>' +
+    '</div>';
+  }
+  if(type === "der"){
+    return '<div class="panel plot reveal">' +
+      '<div class="mono-tag"><span class="sq"></span> INTERACTIVE GRAPH</div>' +
+      '<h3 style="margin-top:8px">Tangent &amp; Extrema — f(x) = x³ − 3x</h3>' +
+      '<svg id="der-svg" viewBox="0 0 420 230" role="img" aria-label="Cubic graph with tangent line"></svg>' +
+      '<div class="row">' +
+        '<input id="der-x" type="range" min="-2" max="2" step="0.05" value="0.5" aria-label="Move tangent along cubic curve">' +
+        '<span class="read" id="der-out"></span>' +
+      '</div>' +
+      '<p class="note" style="margin:8px 0 0">Turning points occur where f′(x) = 3x² − 3 = 0 (at x = −1 and x = 1).</p>' +
+    '</div>';
+  }
+  if(type === "int"){
+    return '<div class="panel plot reveal">' +
+      '<div class="mono-tag"><span class="sq"></span> INTERACTIVE VISUALIZATION</div>' +
+      '<h3 style="margin-top:8px">Riemann Sum — ∫₀² (x² + 1) dx</h3>' +
+      '<svg id="int-svg" viewBox="0 0 420 230" role="img" aria-label="Riemann sum rectangles under curve"></svg>' +
+      '<div class="row">' +
+        '<label class="mono-tag">n = <span id="int-nv">6</span></label>' +
+        '<input id="int-n" type="range" min="2" max="32" step="1" value="6" aria-label="Number of rectangles">' +
+        '<span class="read" id="int-out"></span>' +
+      '</div>' +
+      '<p class="note" style="margin:8px 0 0">Increase n to watch the rectangular estimate converge to the exact definite integral 14/3 ≈ 4.667.</p>' +
+    '</div>';
+  }
+  if(type === "app"){
+    return '<div class="panel plot reveal">' +
+      '<div class="mono-tag"><span class="sq"></span> INTERACTIVE VISUALIZATION</div>' +
+      '<h3 style="margin-top:8px">Area Between Curves — y = x and y = x²</h3>' +
+      '<svg id="app-svg" viewBox="0 0 420 230" role="img" aria-label="Area between y=x and y=x^2"></svg>' +
+      '<div class="row">' +
+        '<label class="mono-tag">b = <span id="app-bv">1.0</span></label>' +
+        '<input id="app-b" type="range" min="0.2" max="1.0" step="0.05" value="1.0" aria-label="Upper integration bound">' +
+        '<span class="read" id="app-out"></span>' +
+      '</div>' +
+      '<p class="note" style="margin:8px 0 0">Shaded region shows ∫₀ᵇ (x − x²) dx. At b = 1, Area = 1/6 ≈ 0.167 square unit.</p>' +
+    '</div>';
+  }
+  return "";
+}
+
+function wireViz(type){
+  if(type === "fn"){
+    var mode = "lin";
+    function drawFn(){
+      var a = +$("#fn-a").value, b = +$("#fn-b").value;
+      $("#fn-av").textContent = a; $("#fn-bv").textContent = b;
+      var svg = $("#fn-svg"), W = 420, H = 230, ox = 210, oy = 115, sx = 35, sy = 21;
+      var path = "", started = false;
+      for(var x = -5.5; x <= 5.51; x += 0.1){
+        var y = mode === "lin" ? a * x + b : mode === "quad" ? a * x * x + b : (x - b >= 0 ? Math.sqrt(x - b) : NaN);
+        if(isNaN(y) || Math.abs(y) > 8){ started = false; continue; }
+        var px = ox + x * sx, py = oy - y * sy;
+        path += (started ? "L" : "M") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+        started = true;
+      }
+      svg.innerHTML =
+        '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="' + oy + '" x2="' + W + '" y2="' + oy + '"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="' + H + '"/></g>' +
+        '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2.8"/>';
+      if(mode === "lin"){
+        $("#fn-eq").textContent = "f(x) = " + a + "x + (" + b + ")";
+        $("#fn-info").textContent = "Domain: all real x. Range: " + (a === 0 ? "y = " + b : "all real y") + ".";
+      } else if(mode === "quad"){
+        $("#fn-eq").textContent = "f(x) = " + a + "x² + (" + b + ")";
+        $("#fn-info").textContent = "Domain: all real x. Vertex at (0, " + b + ").";
+      } else {
+        $("#fn-eq").textContent = "f(x) = √(x − (" + b + "))";
+        $("#fn-info").textContent = "Domain: x ≥ " + b + ". Range: f(x) ≥ 0.";
+      }
+    }
+    $("#fn-modes").addEventListener("click", function(e){
+      var btn = e.target.closest(".seg-btn");
+      if(!btn) return;
+      mode = btn.getAttribute("data-m");
+      $("#fn-modes").querySelectorAll(".seg-btn").forEach(function(x){ x.classList.toggle("active", x === btn); });
+      drawFn();
+    });
+    $("#fn-a").addEventListener("input", drawFn);
+    $("#fn-b").addEventListener("input", drawFn);
+    drawFn();
+  }
+
+  if(type === "lim"){
+    function drawLim(){
+      var x = +$("#lim-x").value;
+      var ox = 70, oy = 195, sx = 75, sy = 30;
+      var x1 = ox, y1 = oy - 2 * sy, x2 = ox + 4 * sx, y2 = oy - 6 * sy;
+      var hx = ox + 2 * sx, hy = oy - 4 * sy;
+      var nearHole = Math.abs(x - 2) < 0.025;
+      var fx = x + 2;
+      var px = ox + x * sx, py = oy - fx * sy;
+      $("#lim-svg").innerHTML =
+        '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="' + oy + '" x2="420" y2="' + oy + '"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="230"/>' +
+        '<line x1="' + hx + '" y1="0" x2="' + hx + '" y2="' + oy + '" stroke-dasharray="4 4"/></g>' +
+        '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="var(--ink)" stroke-width="2.8"/>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/>' +
+        (nearHole ? "" : '<circle cx="' + px + '" cy="' + py + '" r="6" fill="var(--accent)"/>');
+      $("#lim-out").innerHTML = nearHole ? "At x = 2: <b>0/0 (hole)</b>, limit = 4" : "x = " + num(x) + " → f(x) = <b>" + num(fx) + "</b>";
+    }
+    $("#lim-x").addEventListener("input", drawLim);
+    drawLim();
+  }
+
+  if(type === "der"){
+    function drawDer(){
+      var a = +$("#der-x").value, ox = 210, oy = 115, sx = 75, sy = 26;
+      var path = "M";
+      for(var x = -2.3; x <= 2.31; x += 0.08){
+        path += (ox + x * sx).toFixed(1) + "," + (oy - (x * x * x - 3 * x) * sy).toFixed(1) + " L";
+      }
+      var fa = a * a * a - 3 * a, m = 3 * a * a - 3;
+      var tx1 = -2.4, tx2 = 2.4;
+      var ty1 = m * (tx1 - a) + fa, ty2 = m * (tx2 - a) + fa;
+      $("#der-svg").innerHTML =
+        '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="' + oy + '" x2="420" y2="' + oy + '"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="230"/></g>' +
+        '<path d="' + path.slice(0, -2) + '" fill="none" stroke="var(--ink)" stroke-width="2.8"/>' +
+        '<line x1="' + (ox + tx1 * sx) + '" y1="' + (oy - ty1 * sy) + '" x2="' + (ox + tx2 * sx) + '" y2="' + (oy - ty2 * sy) + '" stroke="var(--accent)" stroke-width="2.4"/>' +
+        '<circle cx="' + (ox + a * sx) + '" cy="' + (oy - fa * sy) + '" r="6" fill="var(--accent)"/>';
+      $("#der-out").innerHTML = "x = " + num(a) + ", f(x) = " + num(fa) + ", f′(x) = <b>" + num(m) + "</b>";
+    }
+    $("#der-x").addEventListener("input", drawDer);
+    drawDer();
+  }
+
+  if(type === "int"){
+    function drawInt(){
+      var n = +$("#int-n").value;
+      $("#int-nv").textContent = n;
+      var ox = 70, oy = 195, sx = 130, sy = 30, b = 2, dx = b / n;
+      var rects = "", sum = 0;
+      for(var i = 0; i < n; i++){
+        var xm = i * dx + dx / 2;
+        var h = xm * xm + 1;
+        sum += h * dx;
+        var rx = ox + i * dx * sx, rw = dx * sx, rh = h * sy;
+        rects += '<rect x="' + rx.toFixed(1) + '" y="' + (oy - rh).toFixed(1) + '" width="' + Math.max(1, rw - 1).toFixed(1) + '" height="' + rh.toFixed(1) + '" fill="rgba(255,85,0,0.22)" stroke="var(--accent)" stroke-width="1"/>';
+      }
+      var path = "M";
+      for(var x = 0; x <= 2.15; x += 0.05){
+        path += (ox + x * sx).toFixed(1) + "," + (oy - (x * x + 1) * sy).toFixed(1) + " L";
+      }
+      $("#int-svg").innerHTML =
+        '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="' + oy + '" x2="420" y2="' + oy + '"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="230"/></g>' +
+        rects +
+        '<path d="' + path.slice(0, -2) + '" fill="none" stroke="var(--ink)" stroke-width="2.8"/>';
+      $("#int-out").innerHTML = "Approx ≈ <b>" + num(sum) + "</b> (Exact = 4.667)";
+    }
+    $("#int-n").addEventListener("input", drawInt);
+    drawInt();
+  }
+
+  if(type === "app"){
+    function drawApp(){
+      var b = +$("#app-b").value;
+      $("#app-bv").textContent = b.toFixed(2);
+      var ox = 85, oy = 195, sx = 240, sy = 150;
+      var areaPts = [];
+      for(var x = 0; x <= b + 0.001; x += 0.04){
+        var cx = Math.min(x, b);
+        areaPts.push((ox + cx * sx).toFixed(1) + "," + (oy - cx * sy).toFixed(1));
+      }
+      for(var x2 = b; x2 >= 0; x2 -= 0.04){
+        areaPts.push((ox + x2 * sx).toFixed(1) + "," + (oy - x2 * x2 * sy).toFixed(1));
+      }
+      var p1 = "M", p2 = "M";
+      for(var t = 0; t <= 1.12; t += 0.04){
+        p1 += (ox + t * sx).toFixed(1) + "," + (oy - t * sy).toFixed(1) + " L";
+        p2 += (ox + t * sx).toFixed(1) + "," + (oy - t * t * sy).toFixed(1) + " L";
+      }
+      var area = (b * b) / 2 - (b * b * b) / 3;
+      $("#app-svg").innerHTML =
+        '<g stroke="var(--line)" stroke-width="1"><line x1="0" y1="' + oy + '" x2="420" y2="' + oy + '"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="230"/></g>' +
+        '<polygon points="' + areaPts.join(" ") + '" fill="rgba(255,85,0,0.22)" stroke="none"/>' +
+        '<path d="' + p1.slice(0, -2) + '" fill="none" stroke="var(--ink)" stroke-width="2.6"/>' +
+        '<path d="' + p2.slice(0, -2) + '" fill="none" stroke="var(--accent)" stroke-width="2.6"/>';
+      $("#app-out").innerHTML = "Area on [0, " + b.toFixed(2) + "] = <b>" + num(area) + "</b> sq units";
+    }
+    $("#app-b").addEventListener("input", drawApp);
+    drawApp();
+  }
+}
+
+function chapter(i){
+  markDone(i + 1, false);
+  var c = CH[i], e = c.ex;
+  var prev = i > 0 ? '<a class="cta alt" href="#chapter-' + i + '">← Chapter ' + i + ': ' + CH[i - 1].t + '</a>' : '<a class="cta alt" href="#home">← Overview</a>';
+  var next = i < 4 ? '<a class="cta" href="#chapter-' + (i + 2) + '">Chapter ' + (i + 2) + ': ' + CH[i + 1].t + ' →</a>' : '<a class="cta" href="#lab">Lab Assessment →</a>';
+
+  app.innerHTML =
+    '<div class="pg-head">' +
+      '<div class="pg-num">0' + (i + 1) + '</div>' +
+      '<div class="pg-title-box">' +
+        '<div class="mono-tag"><span class="sq"></span> CHAPTER 0' + (i + 1) + ' OF 05 · OMKAR KR (01FE26BBT048)</div>' +
+        '<h1>' + c.t + '</h1>' +
+        '<p>' + c.s + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<section class="two">' +
+      '<div class="panel reveal"><h2>Learning Objectives</h2><ul class="learn">' + c.learn.map(function(l){ return "<li>" + l + "</li>"; }).join("") + '</ul></div>' +
+      '<div class="panel reveal"><h2>Key Formulas</h2><div class="chips">' + c.f.map(function(f){ return '<span class="chip">' + f + '</span>'; }).join("") + '</div></div>' +
+    '</section>' +
+    '<section class="panel reveal" style="border-top:1px solid var(--line)">' +
+      '<div class="mono-tag"><span class="sq"></span> WORKED EXAMPLE</div>' +
+      '<p class="read" style="margin-top:12px">' + e.q + '</p>' +
+      '<ol class="steps">' + e.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+      '<div class="ans">' + e.a + '</div>' +
+    '</section>' +
+    '<section class="' + (c.tool ? "two" : "") + '" style="border-top:1px solid var(--line)">' +
+      vizMarkup(c.viz) +
+      (c.tool ? tool(c.tool) : "") +
+    '</section>' +
+    '<div class="pager">' + prev + next + '</div>';
+
+  if(c.viz) wireViz(c.viz);
+  if(c.tool) wire(c.tool);
+}
+
+function lab(){
+  var list = [];
+  try{ list = JSON.parse(store("lab") || "[]"); }catch(e){}
+  app.innerHTML =
+    '<div class="pg-head">' +
+      '<div class="pg-num">★</div>' +
+      '<div class="pg-title-box">' +
+        '<div class="mono-tag"><span class="sq"></span> LAB WORKSPACE · LOCAL BROWSER STORAGE</div>' +
+        '<h1>Lab Assessment</h1>' +
+        '<p>Post everything I did: the aim, the method, the result and a photo or screenshot. Newest first.</p>' +
+      '</div>' +
+    '</div>' +
+    '<section class="two" style="align-items:start">' +
+      '<div class="panel form reveal">' +
+        '<div class="mono-tag"><span class="sq"></span> NEW ENTRY</div>' +
+        '<div class="r">' +
+          '<div><label for="lt">Assignment Title</label><input id="lt" type="text" placeholder="Plotting tangent lines"></div>' +
+          '<div><label for="lg">Experiment Type</label><select id="lg"><option>Experiment</option><option>Build</option><option>Result</option><option>Reflection</option></select></div>' +
+        '</div>' +
+        '<div><label for="ld">Description (What I did)</label><textarea id="ld" rows="6" placeholder="Aim, steps, what I found…"></textarea></div>' +
+        '<div><label for="li">Image Upload (optional, max 1.5 MB)</label><input id="li" type="file" accept="image/*"></div>' +
+        '<div id="lm" class="note" role="status"></div>' +
+        '<button class="cta" id="lp" type="button" style="justify-self:start">Publish →</button>' +
+      '</div>' +
+      '<div class="panel"><h2>Published Entries</h2><div class="entries" id="le"></div></div>' +
+    '</section>';
+
+  var img = "";
+  function draw(){
+    $("#le").innerHTML = list.length ? list.map(function(x, k){
+      return '<article class="entry">' +
+        '<div class="meta"><span class="tag">' + esc(x.g) + '</span><span>' + esc(x.d) + '</span><button class="del" data-k="' + k + '">Delete</button></div>' +
+        '<h3>' + esc(x.t) + '</h3>' +
+        '<p style="white-space:pre-wrap;margin-top:8px">' + esc(x.b) + '</p>' +
+        (x.i ? '<img alt="' + esc(x.t) + '" src="' + x.i + '">' : "") +
+      '</article>';
+    }).join("") : '<div class="empty">No posts yet. Write your first lab entry on the left.</div>';
+  }
+  draw();
+
+  $("#li").addEventListener("change", function(e){
+    var f = e.target.files[0];
+    img = "";
+    if(!f) return;
+    if(f.size > 1500000){
+      $("#lm").textContent = "That image is over 1.5 MB. Choose a smaller one.";
+      e.target.value = "";
+      return;
+    }
+    var r = new FileReader();
+    r.onload = function(){
+      img = r.result;
+      $("#lm").textContent = "Image attached.";
+    };
+    r.readAsDataURL(f);
+  });
+
+  $("#lp").addEventListener("click", function(){
+    var t = $("#lt").value.trim(), b = $("#ld").value.trim();
+    if(!t || !b){
+      $("#lm").textContent = "Add a title and a description before publishing.";
+      return;
+    }
+    list.unshift({
+      t: t, b: b, g: $("#lg").value, i: img,
+      d: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+    });
+    if(!store("lab", JSON.stringify(list))){
+      list.shift();
+      $("#lm").textContent = "Couldn’t save: the browser storage is full or blocked. Try a smaller image.";
+      return;
+    }
+    $("#lt").value = ""; $("#ld").value = ""; $("#li").value = ""; img = "";
+    $("#lm").textContent = "Published.";
+    draw();
+  });
+
+  $("#le").addEventListener("click", function(e){
+    var k = e.target.getAttribute("data-k");
+    if(k === null) return;
+    list.splice(+k, 1);
+    store("lab", JSON.stringify(list));
+    draw();
+  });
+}
+
+function observeReveals(){
+  var els = document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){
+    els.forEach(function(el){ el.classList.add("vis"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add("vis");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  els.forEach(function(el){ io.observe(el); });
+}
+
+function route(){
+  var raw = (location.hash || "#home").slice(1), h = raw, m = raw.match(/^chapter-([1-5])$/);
+  if(m) chapter(+m[1] - 1);
+  else if(raw === "lab") lab();
+  else { h = "home"; home(); }
+  document.querySelectorAll("nav a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("data-r") === h);
+  });
+  app.classList.remove("go");
+  void app.offsetWidth;
+  app.classList.add("go");
+  observeReveals();
+  if(raw === "chapters-grid"){
+    var target = document.getElementById("chapters-grid");
+    if(target) target.scrollIntoView({ behavior: "smooth" });
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+(function(){
+  var saved = store("omkar_theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  function syncBtn(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    $("#theme").textContent = cur === "dark" ? "Light" : "Dark";
+  }
+  syncBtn();
+  $("#theme").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    var next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store("omkar_theme", next);
+    syncBtn();
+  });
+})();
+
+// Subtle Architectural Grid + Floating Calculus Symbols
+(function(){
+  var cv = document.getElementById("bg"), cx = cv.getContext("2d"), W, H, mx = 0, my = 0, t = 0;
+  var col = "#ff5500", ink = "#181816";
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var G = ["∫", "d/dx", "f′(x)", "∑", "∂", "lim", "x²", "dx", "∞", "Δy"];
+  var P = [];
+  function size(){
+    var d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    if(reduce) frame();
+  }
+  function build(){
+    P = [];
+    var n = W < 600 ? 12 : 22;
+    for(var i = 0; i < n; i++){
+      P.push({
+        g: G[i % G.length],
+        a: Math.random() * 6.283,
+        r: 160 + Math.random() * 420,
+        y: (Math.random() - 0.5) * 760,
+        s: 0.1 + Math.random() * 0.2,
+        sz: 18 + Math.random() * 20,
+        k: i % 4
+      });
+    }
+  }
+  function frame(){
+    if(t % 60 === 0){
+      var cs = getComputedStyle(document.documentElement);
+      col = cs.getPropertyValue("--accent").trim() || col;
+      ink = cs.getPropertyValue("--ink").trim() || ink;
+    }
+    cx.clearRect(0, 0, W, H);
+    var tilt = 0.2 + my * 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
+    cx.textAlign = "center"; cx.textBaseline = "middle";
+    P.forEach(function(p){
+      var an = p.a + t * 0.003 * p.s * 3;
+      var x = Math.cos(an) * p.r + mx * 60, z = Math.sin(an) * p.r, y = p.y + Math.sin(t * 0.01 * p.s + p.a) * 20;
+      var y2 = y * ct - z * st, z2 = y * st + z * ct, sc = 520 / (520 + z2 + 560);
+      cx.save();
+      cx.globalAlpha = Math.min(0.14, 0.04 + sc * 0.1);
+      cx.fillStyle = p.k === 0 ? col : ink;
+      cx.font = "italic " + Math.round(p.sz * sc * 1.35) + "px 'Cambria Math',Georgia,serif";
+      cx.translate(W / 2 + x * sc * 1.6, H / 2 + y2 * sc);
+      cx.fillText(p.g, 0, 0);
+      cx.restore();
+    });
+    t++;
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener("pointermove", function(e){ mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; });
+  addEventListener("resize", size);
+  size(); build(); frame();
+})();
+
+nav();
+window.addEventListener("hashchange", route);
+route();
+window.addEventListener("load", function(){
+  setTimeout(function(){ var l = $("#loader"); if(l) l.classList.add("done"); }, 260);
+});
+</script>
+</body>
+</html>
